@@ -1,12 +1,62 @@
-# React + Vite
+# Unit 2: BuzzBoard - Components
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social media feed built with React to demonstrate component-based architecture, props, and CSS styling.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Clone the repository
+2. Install dependencies:
+```bash
+npm install
+```
+3. Start the development server:
+```bash
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+buzzboard/
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Header.css
+│   │   ├── PostCard.jsx
+│   │   └── PostCard.css
+│   ├── App.jsx
+│   ├── App.css
+│   ├── main.jsx
+│   └── index.css (empty - Vite defaults removed)
+├── package.json
+└── README.md
+```
+
+## Components
+
+### PostCard
+Displays individual social media posts with:
+- Username and avatar
+- Post content
+- Timestamp
+- Like, comment, and share counts
+
+### Header
+Navigation bar with:
+- BuzzBoard logo
+- Navigation links
+- New Post button
+
+## Technologies
+
+- React 18
+- Vite
+- CSS
+
+## Key Concepts Demonstrated
+
+- Component-based architecture
+- Props for passing data between components
+- Component-specific CSS files
+- Array mapping to render lists
+- React's one-way data flow

@@ -1,7 +1,19 @@
 import "./PostCard.css";
+import { useState } from 'react';
+
 // PostCard.jsx
-function PostCard({ username, avatar, content, timestamp, likes, comments, shares }) {
-    console.log(`Rendering post from ${username}`);
+function PostCard({ username, avatar, content, timestamp, likes, comments, shares, postId, onDeletePost }) {
+    const [likeCount, setLikeCount] = useState(likes);
+    const [shareCount, setShareCount] = useState(shares)
+
+    const handleLike = () => {
+        setLikeCount(likeCount + 1);  // This triggers a re-render
+    };
+
+    const handleShare = () => {
+        setShareCount(shareCount + 1);
+    }
+
     // Components are just functions
     return (
         // This looks like HTML but it's JSX
@@ -21,10 +33,13 @@ function PostCard({ username, avatar, content, timestamp, likes, comments, share
                 {content}
             </p>
             <div className="post-actions">
-                <button className="action-btn">👍 {likes}</button>
-                <button className="action-btn">💬 {comments}</button>
-                <button className="action-btn">🔄 {shares}</button>
+                <button className="action-btn" onClick={handleLike}>👍 {likeCount}</button>
+                <button className="action-btn" >💬 {comments}</button>
+                <button className="action-btn" onClick={handleShare}>🔄 {shareCount}</button>
             </div>
+            <button className="delete-btn" onClick= {() => onDeletePost(postId)}>
+                Delete Post
+            </button>
         </div>
   );
 }

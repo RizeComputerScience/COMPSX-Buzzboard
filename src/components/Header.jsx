@@ -1,6 +1,6 @@
 import "./Header.css";
 // Header.jsx
-function Header() {
+function Header({ postCount }) {
   return (
     <header className="app-header">
         <h1 className="logo">🐝 BuzzBoard</h1>
@@ -10,6 +10,13 @@ function Header() {
           <a href="#" className="nav-link">Messages</a>
           <a href="#" className="nav-link">Profile</a>
         </nav>
+          {
+            postCount > 0 && (
+              <div>
+                <span className="post-badge">{postCount}</span>
+              </div>
+            )
+          }
         <button className="post-btn">New Post</button>
     </header>
   );

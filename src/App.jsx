@@ -1,11 +1,13 @@
 import './App.css'
 import PostCard from './components/PostCard';
 import Header from './components/Header';
+import AddPost from './components/AddPost';
+import { useState } from 'react';
 
 // App.jsx
 function App() {
   // In a real app, this would come from an API
-  const posts = [
+  const [posts, setPosts] = useState([
     {
       id: 1,
       username: "TechGuru42",
@@ -36,14 +38,52 @@ function App() {
       comments: 6,
       shares: 4
     }
-  ];
+  ]);
+
+  // Add new post
+  // Function to add a new post. 
+  const addPost = (data) => { 
+    const newPost = {
+      id: posts.length + 1,
+      userName: data.username,
+      content: data.content,
+      avatar: "https://placehold.co/100x100/4ECDC4/ffffff",
+      timestamp: "0 minutes ago",
+      likes: 0,
+      comments: 0,
+      shares: 0
+    };
+    setPosts([...posts, newPost]); // Creates a new array using the spread operator and adding the newPost to the end of this array.
+  };
+
+  // Delete a post by id
+  const deletePost = (postId) => {
+    setPosts(posts.filter(post => post.id !== postId));
+  };
+  
+  // Use filter to get only top posts (posts with 20+ likes)
+  const topPosts = posts.filter(post => post.likes >= 20);
+
+  // Engagement statistics
+  const totalLikes = posts.reduce((total, post) => total + post.likes, 0);
+  const totalComments = posts.reduce((total, post) => total + post.comments, 0);
+  const totalShares = posts.reduce((total, post) => total + post.shares, 0);
+  
+  
+  // Calculate total engagement
+  const totalEngagement = posts.reduce((total, post) => {
+    return total + post.likes + post.comments + post.shares;
+  }, 0);
+
   
   return (
     <div className="app">
-      <Header />
+      <Header postCount = {posts.length}/>
       <main className="main-content">
-        <h2>Your Feed</h2>
-        {posts.map(post => (
+        <AddPost onAddPost={addPost} />
+        <h2>Top Posts</h2>
+        { topPosts.length > 0 ? 
+        topPosts.map(post => (
           <PostCard 
             key={post.id}  // React needs this for tracking
             username={post.username}
@@ -53,8 +93,53 @@ function App() {
             likes={post.likes}
             comments={post.comments}
             shares={post.shares}
+            postId = {post.id}
+            onDeletePost= {deletePost}
           />
-        ))}
+        )) : (
+          <div className="empty-feed">
+            <h3>No Top Posts</h3>
+            <p>No top posts yet! Start sharing your thoughts!</p>
+          </div>
+        )}
+   
+        <h2>Your Feed</h2>
+        {posts.length > 0 ?
+          posts.map(post => (
+          <PostCard 
+            key={post.id}  // React needs this for tracking
+            username={post.username}
+            avatar={post.avatar}
+            content={post.content}
+            timestamp={post.timestamp}
+            likes={post.likes}
+            comments={post.comments}
+            shares={post.shares}
+            postId = {post.id}
+            onDeletePost= {deletePost}
+          />
+        )) : (
+          <div className="empty-feed">
+            <h3>Your feed is empty</h3>
+            <p>No posts to display. Start sharing your thoughts!</p>
+          </div>
+        )
+        }
+        {/* Add engagement statistics */}
+        <div className="engagement-stats" style={{ 
+          backgroundColor: "#f8f9fa", 
+          padding: "20px", 
+          marginBottom: "20px",
+          borderRadius: "8px"
+        }}>
+          <h3>📊 Engagement Statistics</h3>
+          <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+            <div>👍 Total Likes: <strong>{totalLikes}</strong></div>
+            <div>💬 Total Comments: <strong>{totalComments}</strong></div>
+            <div>🔄 Total Shares: <strong>{totalShares}</strong></div>
+            <div>📈 Total Engagement: <strong>{totalEngagement}</strong></div>
+          </div>
+          </div>
       </main>
     </div>
   );

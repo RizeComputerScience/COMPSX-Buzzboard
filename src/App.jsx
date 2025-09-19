@@ -1,7 +1,10 @@
 import './App.css'
-import PostCard from './components/PostCard';
 import Header from './components/Header';
-import AddPost from './components/AddPost';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
 import { useState } from 'react';
 
 // App.jsx
@@ -79,68 +82,13 @@ function App() {
   return (
     <div className="app">
       <Header postCount = {posts.length}/>
-      <main className="main-content">
-        <AddPost onAddPost={addPost} />
-        <h2>Top Posts</h2>
-        { topPosts.length > 0 ? 
-        topPosts.map(post => (
-          <PostCard 
-            key={post.id}  // React needs this for tracking
-            username={post.username}
-            avatar={post.avatar}
-            content={post.content}
-            timestamp={post.timestamp}
-            likes={post.likes}
-            comments={post.comments}
-            shares={post.shares}
-            postId = {post.id}
-            onDeletePost= {deletePost}
-          />
-        )) : (
-          <div className="empty-feed">
-            <h3>No Top Posts</h3>
-            <p>No top posts yet! Start sharing your thoughts!</p>
-          </div>
-        )}
-   
-        <h2>Your Feed</h2>
-        {posts.length > 0 ?
-          posts.map(post => (
-          <PostCard 
-            key={post.id}  // React needs this for tracking
-            username={post.username}
-            avatar={post.avatar}
-            content={post.content}
-            timestamp={post.timestamp}
-            likes={post.likes}
-            comments={post.comments}
-            shares={post.shares}
-            postId = {post.id}
-            onDeletePost= {deletePost}
-          />
-        )) : (
-          <div className="empty-feed">
-            <h3>Your feed is empty</h3>
-            <p>No posts to display. Start sharing your thoughts!</p>
-          </div>
-        )
-        }
-        {/* Add engagement statistics */}
-        <div className="engagement-stats" style={{ 
-          backgroundColor: "#f8f9fa", 
-          padding: "20px", 
-          marginBottom: "20px",
-          borderRadius: "8px"
-        }}>
-          <h3>📊 Engagement Statistics</h3>
-          <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-            <div>👍 Total Likes: <strong>{totalLikes}</strong></div>
-            <div>💬 Total Comments: <strong>{totalComments}</strong></div>
-            <div>🔄 Total Shares: <strong>{totalShares}</strong></div>
-            <div>📈 Total Engagement: <strong>{totalEngagement}</strong></div>
-          </div>
-          </div>
-      </main>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage posts={posts} deletePost={deletePost} addPost={addPost} topPosts = {topPosts}/>} />
+          <Route path="/about" element={<AboutPage />} />
+        </Routes>
+      </BrowserRouter>
+      <Footer totalLikes = {totalLikes} totalComments = {totalComments} totalShares = {totalShares} totalEngagement = {totalEngagement}/>
     </div>
   );
 }

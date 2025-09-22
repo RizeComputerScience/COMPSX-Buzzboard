@@ -1,14 +1,14 @@
 import "./Header.css";
+import { Link } from "react-router-dom";
+
 // Header.jsx
 function Header({ postCount }) {
   return (
     <header className="app-header">
         <h1 className="logo">🐝 BuzzBoard</h1>
         <nav className="nav-menu">
-          <a href="#" className="nav-link">Home</a>
-          <a href="#" className="nav-link">Explore</a>
-          <a href="#" className="nav-link">Messages</a>
-          <a href="#" className="nav-link">Profile</a>
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/about" className="nav-link">About</Link>
         </nav>
           {
             postCount > 0 && (

@@ -1,7 +1,7 @@
 import AddPost from "../components/AddPost";
 import PostCard from "../components/PostCard";
 
-function HomePage({ posts, deletePost, addPost, topPosts }) {
+function HomePage({ posts, topPosts, deletePost, addPost }) {
     return(
         <main className="main-content">
             <AddPost onAddPost={addPost} />

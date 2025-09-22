@@ -3,15 +3,12 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import PostDetailPage from './pages/PostDetailPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
-import { useState } from 'react';
-
-// App.jsx
-function App() {
-  // In a real app, this would come from an API
-  const [posts, setPosts] = useState([
-    {
+const defaultPosts = [
+  {
       id: 1,
       username: "TechGuru42",
       avatar: "https://placehold.co/100x100/FF6B6B/ffffff?text=TG42",
@@ -41,7 +38,25 @@ function App() {
       comments: 6,
       shares: 4
     }
-  ]);
+]
+
+// App.jsx
+function App() {
+  // 1. LOAD: Initialize state from localStorage or use defaultPosts
+  const [posts, setPosts] = useState(() => {
+    const savedPosts = localStorage.getItem("posts");
+    return savedPosts ? JSON.parse(savedPosts) : defaultPosts;
+  });
+
+  // 2. SAVE: Persist state to localStorage whenever it changes
+  useEffect(() => {
+    try {
+      localStorage.setItem("posts", JSON.stringify(posts));
+    }
+    catch {
+      console.warn('Could not save cart to localStorage:', error);
+    }
+  }, [posts]);
 
   // Add new post
   // Function to add a new post. 
@@ -80,16 +95,19 @@ function App() {
 
   
   return (
-    <div className="app">
-      <Header postCount = {posts.length}/>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage posts={posts} deletePost={deletePost} addPost={addPost} topPosts = {topPosts}/>} />
-          <Route path="/about" element={<AboutPage />} />
-        </Routes>
-      </BrowserRouter>
-      <Footer totalLikes = {totalLikes} totalComments = {totalComments} totalShares = {totalShares} totalEngagement = {totalEngagement}/>
-    </div>
+    <BrowserRouter>
+      <div className="app">
+        <Header postCount = {posts.length}/>
+        
+          <Routes>
+            <Route path="/" element={<HomePage posts={posts} deletePost={deletePost} addPost={addPost} topPosts = {topPosts}/>} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/post/:id" element={<PostDetailPage posts={posts} deletePost={deletePost}/>} />
+          </Routes>
+        
+        <Footer totalLikes = {totalLikes} totalComments = {totalComments} totalShares = {totalShares} totalEngagement = {totalEngagement}/>
+      </div>
+    </BrowserRouter>
   );
 }
 

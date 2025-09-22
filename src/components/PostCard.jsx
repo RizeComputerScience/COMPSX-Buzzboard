@@ -1,5 +1,6 @@
 import "./PostCard.css";
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // PostCard.jsx
 function PostCard({ username, avatar, content, timestamp, likes, comments, shares, postId, onDeletePost }) {
@@ -29,9 +30,13 @@ function PostCard({ username, avatar, content, timestamp, likes, comments, share
                 <span className="timestamp">{timestamp}</span>
                 </div>
             </div>
-            <p className="post-content">
-                {content}
-            </p>
+            {/* Remove anchor tag styling */}
+
+            <Link to={`/post/${postId}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <p className="post-content">
+                    {content}
+                </p>
+            </Link>
             <div className="post-actions">
                 <button className="action-btn" onClick={handleLike}>👍 {likeCount}</button>
                 <button className="action-btn" >💬 {comments}</button>
